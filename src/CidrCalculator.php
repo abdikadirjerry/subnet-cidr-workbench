@@ -44,7 +44,7 @@ final class CidrCalculator
         $wildcardInt = (~$maskInt) & 0xFFFFFFFF;
 
         $networkInt = $ipInt & $maskInt;
-        $broadcastInt = $networkInt \vert{}$wildcardInt;
+        $broadcastInt = $networkInt |$wildcardInt;
 
         $totalAddresses = 2 ** (32 -$prefix);
         if ($prefix === 32) {$usableHosts = 1;
